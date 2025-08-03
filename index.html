@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic character encoding -->
+  <meta charset="UTF-8">
+
+  <!-- Page title shown in browser tab -->
+  <title>M. Yahya Chohan | Portfolio</title>
+
+  <!-- Responsive design settings -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts: Orbitron for headings, Roboto for body -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Link to external stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Optional animated background (style defined in CSS) -->
+  <div class="bg-animated"></div>
+
+  <!-- Main content wrapper -->
+  <main>
+
+    <!-- Header section with profile image, name, subtitle, and navigation links -->
+    <header>
+      <img src="./Assets/images/profile-picture.PNG" alt="Profile Photo" class="profile-pic">
+      <h1>M. Yahya Chohan</h1>
+      <p class="subtitle">Web Developer</p>
+
+      <!-- Navigation menu -->
+      <nav>
+        <a href="#about">About</a>
+        <a href="#clones">Clones</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- About section -->
+    <section id="about" class="card fade-in">
+      <h2>About Me</h2>
+      <p>Building the future, one pixel at a time.<br>
+         Passionate about minimal design, clean code, and creative web experiences.</p>
+
+      <!-- List of technical skills -->
+      <ul class="skills">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>UI/UX</li>
+      </ul>
+    </section>
+
+    <!-- Projects section (coming soon placeholder) -->
+    <section id="projects" class="card fade-in">
+      <h2>🚀 Projects</h2>
+      <div class="coming-soon">
+        <!-- Animated dots and message -->
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="soon-text">Coming Soon</span>
+      </div>
+    </section>
+
+    <!-- Clone websites section with logos -->
+    <section id="clones" class="card fade-in">
+      <h2>Clone Websites</h2>
+      <div class="clones-grid">
+        <!-- Each clone links to a separate HTML page -->
+        <a href="https://yahya2124.github.io/FoodPanda-Clone/" target="_blank" class="clone-icon" title="Foodpanda Clone">
+          <img src="https://www.foodpanda.com/wp-content/uploads/2023/06/foodpanda_logo_2023.svg" alt="Foodpanda Logo">
+        </a>
+        <!-- More clone logos can be added here -->
+         <a href="https://yahya2124.github.io/Google-Clone/" target="_blank" class="clone-icon" title="Google Clone">
+        <img src="./Assets/images/Google Logo.png" alt="Google Logo">
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Contact section with email and social media -->
+    <section id="contact" class="card fade-in">
+      <h2>Contact</h2>
+      <div class="contact-links">
+        <a href="mailto:your.email@example.com" class="contact-btn">Email</a>
+        <a href="https://instagram.com/yourprofile" target="_blank" class="contact-btn">Instagram</a>
+      </div>
+    </section>
+
+    <!-- Footer section -->
+    <footer>
+      <p>&copy; 2025 M. Yahya Chohan</p>
+    </footer>
+  </main>
+
+  <!-- JavaScript for fade-in animation using Intersection Observer API -->
+  <script>
+    // Select all elements with the class 'fade-in'
+    const faders = document.querySelectorAll('.fade-in');
+
+    // Options for when to trigger the animation
+    const appearOptions = { threshold: 0.2 };
+
+    // Observer callback function
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return; // If not in view, skip
+        entry.target.classList.add('appear'); // Add class to trigger CSS animation
+        observer.unobserve(entry.target); // Stop observing after it appears
+      });
+    }, appearOptions);
+
+    // Start observing each fade-in element
+    faders.forEach(fader => appearOnScroll.observe(fader));
+  </script>
+</body>
+</html>

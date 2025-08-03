@@ -1,0 +1,310 @@
+/* =============================
+   ROOT COLOR VARIABLES
+============================= */
+:root {
+  --accent: #00ffe7;
+  --bg-dark: #10131a;
+  --bg-light: #181c25;
+  --text: #fff;
+  --card: rgba(24,28,37,0.85);
+  --border: rgba(0,255,231,0.12);
+  --shadow: 0 4px 32px 0 rgba(0,255,231,0.08);
+}
+
+/* =============================
+   GLOBAL BASE STYLES
+============================= */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: 'Roboto', Arial, sans-serif;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Override body for light background */
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: #333;
+  scroll-behavior: smooth;
+}
+
+/* =============================
+   BACKGROUND ANIMATION
+============================= */
+.bg-animated {
+  position: fixed;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(ellipse at 60% 40%, #00ffe7 0%, transparent 70%),
+              radial-gradient(ellipse at 20% 80%, #1e90ff 0%, transparent 70%),
+              linear-gradient(120deg, #10131a 60%, #181c25 100%);
+  animation: bgMove 10s linear infinite alternate;
+  filter: blur(0.5px) brightness(0.9);
+}
+
+/* Background animation keyframes */
+@keyframes bgMove {
+  0% { background-position: 60% 40%, 20% 80%, 0 0; }
+  100% { background-position: 65% 45%, 25% 85%, 100% 100%; }
+}
+
+/* =============================
+   MAIN CONTAINER
+============================= */
+main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+/* =============================
+   HEADER & NAVIGATION
+============================= */
+header {
+  text-align: center;
+  padding: 60px 0 30px 0;
+  background: transparent;
+}
+
+/* Profile picture styling */
+.profile-pic {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2.5px solid var(--accent);
+  box-shadow: 0 0 24px var(--accent), 0 2px 12px #0008;
+  margin-bottom: 18px;
+  object-fit: cover;
+  background: #222;
+  transition: box-shadow 0.3s;
+}
+.profile-pic:hover {
+  box-shadow: 0 0 48px var(--accent), 0 2px 24px #000a;
+}
+
+/* Main title */
+h1 {
+  font-family: 'Orbitron', 'Roboto', Arial, sans-serif;
+  font-size: 2.3em;
+  letter-spacing: 2px;
+  margin: 0 0 8px 0;
+  color: var(--accent);
+  text-shadow: 0 2px 16px #00ffe766;
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: 1.1em;
+  color: #bff;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+/* Navigation links */
+nav {
+  margin-top: 10px;
+}
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  margin: 0 18px;
+  font-family: 'Orbitron', Arial, sans-serif;
+  font-size: 1em;
+  letter-spacing: 1px;
+  border-bottom: 2px solid transparent;
+  transition: border 0.2s, color 0.2s;
+}
+nav a:hover {
+  color: #fff;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* =============================
+   CARD STYLING
+============================= */
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  margin: 32px auto;
+  max-width: 420px;
+  padding: 36px 28px 28px 28px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  transition: opacity 0.8s cubic-bezier(.4,2,.6,1), transform 0.8s cubic-bezier(.4,2,.6,1);
+}
+
+/* Animation trigger class */
+.card.appear {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Card heading */
+h2 {
+  font-family: 'Orbitron', Arial, sans-serif;
+  color: var(--accent);
+  font-size: 1.3em;
+  letter-spacing: 1.5px;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+/* =============================
+   SKILLS LIST
+============================= */
+.skills {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0 0;
+}
+.skills li {
+  background: linear-gradient(90deg, #00ffe7 60%, #1e90ff 100%);
+  color: #10131a;
+  font-family: 'Orbitron', Arial, sans-serif;
+  font-size: 0.95em;
+  padding: 6px 16px;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #00ffe733;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+/* =============================
+   COMING SOON PROJECT SECTION
+============================= */
+.coming-soon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 40px 0 10px 0;
+}
+
+/* Blinking dots */
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.7;
+  animation: blink 1.2s infinite alternate;
+  margin-right: 2px;
+}
+.dot:nth-child(2) { animation-delay: 0.3s; }
+.dot:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes blink {
+  0% { opacity: 0.7; }
+  100% { opacity: 0.2; }
+}
+
+/* Text beside the dots */
+.soon-text {
+  font-family: 'Orbitron', Arial, sans-serif;
+  font-size: 1.2em;
+  color: #fff;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 12px #00ffe755;
+}
+
+/* =============================
+   CLONE ICONS SECTION
+============================= */
+.clones-grid {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+.clone-icon img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px #00ffe733;
+  background: #181c25;
+  padding: 10px;
+  transition: transform 0.3s, box-shadow 0.3s, filter 0.3s;
+  filter: grayscale(0.2) brightness(1.1);
+}
+.clone-icon:hover img {
+  transform: scale(1.12) rotate(-4deg);
+  box-shadow: 0 8px 32px #00ffe799;
+  filter: grayscale(0) brightness(1.3);
+}
+
+/* =============================
+   CONTACT BUTTONS
+============================= */
+.contact-links {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 18px;
+}
+.contact-btn {
+  background: linear-gradient(90deg, #00ffe7 60%, #1e90ff 100%);
+  color: #10131a;
+  font-family: 'Orbitron', Arial, sans-serif;
+  font-weight: bold;
+  border: none;
+  border-radius: 16px;
+  padding: 10px 26px;
+  text-decoration: none;
+  font-size: 1em;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 12px #00ffe733;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.contact-btn:hover {
+  background: #10131a;
+  color: var(--accent);
+  box-shadow: 0 4px 24px #00ffe799;
+  transform: scale(1.06);
+}
+
+/* =============================
+   FOOTER
+============================= */
+footer {
+  text-align: center;
+  color: #bff;
+  font-size: 1em;
+  margin: 40px 0 0 0;
+  padding: 18px 0 0 0;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
+/* =============================
+   PARAGRAPH TEXT STYLING
+============================= */
+.card p,
+#about.card p {
+  color: #eafffa;
+  font-size: 1.08em;
+  text-shadow: 0 2px 12px #10131a88;
+  letter-spacing: 0.2px;
+  line-height: 1.7;
+}
